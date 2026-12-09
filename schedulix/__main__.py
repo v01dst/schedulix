@@ -80,6 +80,15 @@ def _cmd_remove(args):
     return 0
 
 
+def _cmd_toggle(args):
+    try:
+        job = JobStore(args.store).set_enabled(args.name, args.command == "enable")
+    except (StoreError, OSError) as exc:
+        return _err(str(exc))
+    print(f"job {args.name!r} {'enabled' if job.enabled else 'disabled'}")
+    return 0
+
+
 def _cmd_next(args):
     try:
         job = JobStore(args.store).get(args.name)
@@ -156,6 +165,12 @@ def build_parser():
     s.add_argument("name")
     store_db(s)
     s.set_defaults(func=_cmd_remove)
+
+    for verb in ("enable", "disable"):
+        s = sub.add_parser(verb, help=f"{verb} a job")
+        s.add_argument("name")
+        store_db(s)
+        s.set_defaults(func=_cmd_toggle)
 
     s = sub.add_parser("next", help="print a job's next due time")
     s.add_argument("name")

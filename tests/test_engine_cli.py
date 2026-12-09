@@ -127,6 +127,21 @@ class TestCLI(unittest.TestCase):
         rc, _ = self.run_cli(["remove", "report", "--store", self.store, "--db", self.db])
         self.assertEqual(rc, 2)
 
+    def test_enable_disable(self):
+        rc, _ = self.run_cli(["add", "job1", "--every", "5",
+                              "--store", self.store, "--db", self.db, "--", "echo", "x"])
+        self.assertEqual(rc, 0)
+        rc, out = self.run_cli(["disable", "job1", "--store", self.store, "--db", self.db])
+        self.assertEqual(rc, 0)
+        self.assertIn("disabled", out)
+        rc, out = self.run_cli(["list", "--store", self.store, "--db", self.db])
+        self.assertIn("enabled=False", out)
+        rc, out = self.run_cli(["enable", "job1", "--store", self.store, "--db", self.db])
+        self.assertEqual(rc, 0)
+        self.assertIn("enabled", out)
+        rc, _ = self.run_cli(["disable", "ghost", "--store", self.store, "--db", self.db])
+        self.assertEqual(rc, 2)
+
     def test_run_once_with_due_job(self):
         # every 0.001 minutes via library-created job file, then CLI tick runs it
         store = JobStore(self.store)

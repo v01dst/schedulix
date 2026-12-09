@@ -100,6 +100,12 @@ class JobStore:
     def all(self):
         return [self._jobs[k] for k in sorted(self._jobs)]
 
+    def set_enabled(self, name, enabled):
+        job = self.get(name)
+        job.enabled = bool(enabled)
+        self.save()
+        return job
+
     def touch_run(self, name, when):
         job = self.get(name)
         job.last_run_at = _now_iso(when)
