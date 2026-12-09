@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schedulix"
+version = "0.1.0"
+description = "Schedulix - cron-style job scheduling with a hand-written cron parser, tick engine and SQLite history."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "v01dst" }]
+keywords = ["scheduler", "cron", "jobs", "daemon", "automation", "sqlite"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License"]
+
+[project.scripts]
+schedulix = "schedulix.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["schedulix*"]
